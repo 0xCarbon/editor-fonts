@@ -1,0 +1,108 @@
+All font software distributed in this repository (`upstream/` and `dist/`) is
+licensed under the SIL Open Font License, Version 1.1.
+
+Each font family's exact copyright notice, Reserved Font Name declaration, and
+full SIL OFL 1.1 text are preserved verbatim alongside the font binaries in
+`upstream/**/{LICENSE,OFL.txt}` and `dist/**/{*-OFL.txt}`:
+
+- Liberation Fonts v2.1.5 (Liberation Serif, Liberation Sans, Liberation Mono)
+  Upstream: https://github.com/liberationfonts/liberation-fonts @ 4b0192046158094654e865245832c66d2104219e
+  License: upstream/liberation-fonts/LICENSE (SIL OFL 1.1)
+
+- Carlito, Caladea, Gelasio, Noto Sans Arabic, Noto Sans Hebrew,
+  Noto Sans Devanagari, Noto Emoji, Noto Sans Symbols 2, Noto Sans Math
+  Upstream: https://github.com/google/fonts @ 47d54ca1ebb14fd864695f1d39dc734f39017c33
+  Licenses: upstream/google-fonts/**/OFL.txt (SIL OFL 1.1)
+
+- Noto Sans CJK SC (Variable)
+  Upstream: https://github.com/notofonts/noto-cjk @ f8d157532fbfaeda587e826d4cd5b21a49186f7c
+  License: upstream/noto-cjk/LICENSE (SIL OFL 1.1)
+
+Modified static builds in `dist/` comply with SIL OFL 1.1 Condition 3 by
+removing all declared Reserved Font Names (`Liberation`, `Arimo`, `Tinos`,
+`Cousine`, `Carlito`, `Noto`) from filenames and internal OpenType naming
+records (`Joori Metric *` / `Joori Fallback *`).
+
+-------------------------------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-------------------------------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to endorse or promote products derived from
+this Font Software without specific prior written permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed using this same license, and must not be
+redistributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADE MARK, OR OTHER RIGHTS. IN NO EVENT SHALL
+THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
