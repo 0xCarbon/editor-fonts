@@ -48,7 +48,12 @@ PATCHES_DIR = ROOT / "patches"
 DIST = ROOT / "dist"
 MANIFEST_PATH = DIST / "manifest.json"
 
-KINDS = (("metric", "metric_packs"), ("substitute", "substitute_packs"), ("fallback", "fallback_packs"))
+KINDS = (
+    ("metric", "metric_packs"),
+    ("substitute", "substitute_packs"),
+    ("fallback", "fallback_packs"),
+    ("base", "base_packs"),
+)
 RIBBI = {"Regular", "Bold", "Italic", "Bold Italic"}
 # Tables whose content is invalidated by modification.
 STALE_TABLES = ("DSIG",)
@@ -288,6 +293,12 @@ def build_ttf(row: dict) -> tuple[bytes, bytes]:
         f"upstream license hash mismatch: {row['upstream_license_path']}"
     )
 
+    if row.get("verbatim"):
+        # Unmodified redistribution of the default faces: the bytes, the names and the
+        # upstream licence stay as published (no Reserved Font Name is involved).
+        assert_static_glyf_ttf(raw, row["dist_path"])
+        return raw, lic
+
     with TTFont(io.BytesIO(raw), recalcTimestamp=False) as font:
         if row.get("convert") == "cff-to-glyf":
             cff_to_glyf(font)
@@ -425,8 +436,11 @@ def validate_sources(sources: dict) -> None:
         for key in ("dist_path", "woff2_path"):
             assert row[key] not in paths, f"duplicate output path {row[key]}"
             paths.add(row[key])
-        assert row["family"].startswith(sources["family_prefix"] + " "), row["family"]
-        assert row["postscript"].startswith(sources["family_prefix"]), row["postscript"]
+        if not row.get("verbatim"):
+            assert row["family"].startswith(sources["family_prefix"] + " "), row["family"]
+            assert row["postscript"].startswith(sources["family_prefix"]), row["postscript"]
+        else:
+            assert kind == "base", f"only base faces are redistributed verbatim: {row['pack']}"
         assert len(row["postscript"]) <= 63, f"PostScript name too long: {row['postscript']}"
         if kind != "fallback":
             assert groups[row["group"]]["kind"] == kind, f"group kind mismatch: {row['pack']}"
@@ -530,7 +544,7 @@ def main() -> None:
     action = "Verified" if args.check else "Built"
     print(
         f"{action} {counts['metric']} metric, {counts['substitute']} substitute and "
-        f"{counts['fallback']} fallback faces (TTF {ttf_bytes:,} bytes, WOFF2 {woff2_bytes:,} bytes) "
+        f"{counts['fallback']} fallback and {counts['base']} base faces (TTF {ttf_bytes:,} bytes, WOFF2 {woff2_bytes:,} bytes) "
         f"with fonttools {fontTools.version} and brotli {brotli.__version__}."
     )
 
