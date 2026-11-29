@@ -20,6 +20,10 @@ SIL Open Font License 1.1 (text below):
   Upstream: https://github.com/notofonts/noto-cjk @ f8d157532fbfaeda587e826d4cd5b21a49186f7c
   License: upstream/noto-cjk/LICENSE
 
+- Inter 4.1 (Inter Regular, redistributed unmodified under its own name)
+  Upstream: https://github.com/rsms/inter @ e3a3d4c57d5ecc01453a575621882a384c1995a3 (release v4.1)
+  License: upstream/inter/LICENSE.txt (no Reserved Font Name)
+
 - Selawik 1.01
   Upstream: https://github.com/microsoft/Selawik @ b65ff9ce7c4673e75ec5c622924a6b6f61f2f876 (release 1.01)
   License: upstream/selawik/LICENSE.txt (Reserved Font Name: Selawik)
@@ -32,7 +36,7 @@ SIL Open Font License 1.1 (text below):
 
 Bitstream Vera and Arev font licenses (permissive; DejaVu changes are public domain):
 
-- DejaVu Sans 2.37
+- DejaVu Sans 2.37 and DejaVu Sans Mono 2.37 (Sans Mono redistributed unmodified)
   Upstream: https://github.com/dejavu-fonts/dejavu-fonts @ 0eda8a319c08835009849583cd090bb5b141ce25 (release version_2_37)
   License: upstream/dejavu-fonts/LICENSE. Modified versions must not use the
   names "Bitstream", "Vera", "Arev" or "Tavmjong Bah".

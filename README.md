@@ -71,6 +71,18 @@ which ships the five Selawik weights and no italics. Notes:
 | Garamond | `Editor Substitute Garalde` | `substitute-garalde` | EB Garamond, `google/fonts@47d54ca` | OFL-1.1 |
 | Verdana, Tahoma | `Editor Substitute Humanist` | `substitute-humanist` | DejaVu Sans 2.37, `dejavu-fonts/dejavu-fonts@0eda8a3` | Bitstream Vera + Arev |
 
+### Default faces (`dist/base/`, 2 faces)
+
+The editor's default text and monospace faces, redistributed **unmodified**
+under their own names (no Reserved Font Name is involved, so Condition 3 does
+not apply): the TTF is the upstream byte stream, and the WOFF2 is its lossless
+conversion. They are not part of the Office substitution table.
+
+| Role | Family | Group | Upstream source (pinned) | Licence |
+| --- | --- | --- | --- | --- |
+| Default text | `Inter` | `base-sans` | Inter 4.1 Regular, `rsms/inter@e3a3d4c` | OFL-1.1 |
+| Default monospace | `DejaVu Sans Mono` | `base-mono` | DejaVu Sans Mono 2.37, `dejavu-fonts/dejavu-fonts@0eda8a3` | Bitstream Vera + Arev |
+
 ### Script fallback packs (`dist/fallback/`, 7 faces)
 
 | Pack | Built family | Upstream source (pinned) | Licence |
@@ -132,7 +144,7 @@ families.
 {
   "schema_version": 2,
   "name": "editor-fonts",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "repository": "https://github.com/0xCarbon/editor-fonts",
   "toolchain": { "python": "3.12.10", "fonttools": "4.58.4", "brotli": "1.1.0" },
   "coverage_check": { "name": "office-latin", "ranges": [["U+0020", "U+007E"], ...] },
@@ -160,7 +172,7 @@ families.
 }
 ```
 
-`kind` is `metric`, `substitute` or `fallback`. Fallback faces add `scripts`
+`kind` is `metric`, `substitute`, `fallback` or `base` (default faces, redistributed unmodified). Fallback faces add `scripts`
 (ISO 15924) and omit `missing_office_latin`. `weight` is the CSS
 `font-weight` to declare in `@font-face`.
 
@@ -176,9 +188,9 @@ families.
 - `tools/check_licenses.py`: checks that licence files are present, pinned
   and complete.
 - `tools/release.py`: reproducible release tarball.
-- `dist/{metric,substitute,fallback}/`: static TTFs (for PDF embedding) and
+- `dist/{metric,substitute,fallback,base}/`: static TTFs (for PDF embedding) and
   licence copies.
-- `dist/woff2/{metric,substitute,fallback}/`: WOFF2 of every face, for the web.
+- `dist/woff2/{metric,substitute,fallback,base}/`: WOFF2 of every face, for the web.
 - `dist/manifest.json`: machine-readable index for downstream applications.
 
 ## Build and verify
@@ -216,7 +228,7 @@ The full build or check takes a few minutes, mostly for the CJK pack.
 
 ## Consuming in downstream applications
 
-Pin a release tag (for example `v2.0.0`) or a commit SHA, and verify hashes
+Pin a release tag (for example `v2.1.0`) or a commit SHA, and verify hashes
 against `dist/manifest.json`:
 
 - **Release tarball:** download `editor-fonts-<version>.tar.gz` from the
@@ -234,5 +246,5 @@ complete SHA-256. A family name alone does not prove which bytes are loaded.
 ## Licence
 
 See [`LICENSE`](LICENSE). Each family keeps its own upstream licence: SIL OFL
-1.1 for all families except DejaVu Sans (Bitstream Vera and Arev licences).
+1.1 for all families except DejaVu Sans and DejaVu Sans Mono (Bitstream Vera and Arev licences).
 All original copyright notices are preserved.

@@ -4,6 +4,25 @@ All notable changes to this project are documented here. The project follows
 [Semantic Versioning](https://semver.org/). Breaking changes affect family
 names, file paths or the manifest schema.
 
+## [2.1.0] - 2026-11-29
+
+### Added
+
+- `dist/base/` and `dist/woff2/base/`: the editor's default faces, Inter 4.1
+  Regular (`rsms/inter@e3a3d4c`, OFL-1.1) and DejaVu Sans Mono 2.37
+  (`dejavu-fonts/dejavu-fonts@0eda8a3`, Bitstream Vera + Arev), pinned and
+  redistributed unmodified under their own names. New manifest `kind: "base"`,
+  new `base_packs` in `sources.json`, groups `base-sans` and `base-mono`.
+- Substitution aliases that older editor builds resolved to the metric
+  families: `tinos`, `arimo`, `cousine`, `arial unicode ms`, `arial ce`,
+  `arial cyr`, `times new roman ce`, `times new roman cyr`,
+  `times new roman tur`, `georgia pro` and `georgiapro`.
+
+### Changed
+
+- `tools/verify_names.py` checks `base` faces against their manifest identity
+  instead of the `Editor` naming scheme.
+
 ## [2.0.0] - 2026-11-29
 
 The repository was renamed from `joori-fonts` to `editor-fonts`. It serves the

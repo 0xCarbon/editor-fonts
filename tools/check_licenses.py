@@ -32,7 +32,7 @@ def main() -> None:
     manifest = json.loads((ROOT / "dist" / "manifest.json").read_text())
     root_license = (ROOT / "LICENSE").read_text()
     errors: list[str] = []
-    rows = [r for key in ("metric_packs", "substitute_packs", "fallback_packs") for r in sources[key]]
+    rows = [r for key in ("metric_packs", "substitute_packs", "fallback_packs", "base_packs") for r in sources[key]]
 
     checked: set[str] = set()
     for row in rows:

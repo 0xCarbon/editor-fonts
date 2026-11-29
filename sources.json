@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "release": "2.0.0",
+  "release": "2.1.0",
   "toolchain": {
     "python": "3.12.10",
     "fonttools": "4.58.4",
@@ -130,6 +130,16 @@
       "group": "substitute-humanist",
       "kind": "substitute",
       "generic": "sans-serif"
+    },
+    {
+      "group": "base-sans",
+      "kind": "base",
+      "generic": "sans-serif"
+    },
+    {
+      "group": "base-mono",
+      "kind": "base",
+      "generic": "monospace"
     }
   ],
   "substitutions": [
@@ -140,7 +150,10 @@
         "timesnewroman",
         "times new roman ps",
         "times new roman mt",
-        "times new roman ps mt"
+        "times new roman ps mt",
+        "times new roman tur",
+        "times new roman ce",
+        "times new roman cyr"
       ],
       "status": "metric-compatible",
       "group": "metric-serif",
@@ -151,7 +164,8 @@
       "aliases": [
         "times",
         "times roman",
-        "times-roman"
+        "times-roman",
+        "tinos"
       ],
       "status": "metric-compatible",
       "group": "metric-serif",
@@ -162,7 +176,11 @@
       "aliases": [
         "arial",
         "arial mt",
-        "arialmt"
+        "arialmt",
+        "arial unicode ms",
+        "arial ce",
+        "arial cyr",
+        "arimo"
       ],
       "status": "metric-compatible",
       "group": "metric-sans",
@@ -192,7 +210,8 @@
     {
       "requested": "Courier",
       "aliases": [
-        "courier"
+        "courier",
+        "cousine"
       ],
       "status": "metric-compatible",
       "group": "metric-mono",
@@ -220,7 +239,9 @@
     {
       "requested": "Georgia",
       "aliases": [
-        "georgia"
+        "georgia",
+        "georgia pro",
+        "georgiapro"
       ],
       "status": "metric-compatible",
       "group": "metric-editorial",
@@ -2035,6 +2056,79 @@
       "woff2_path": "dist/woff2/fallback/math.woff2",
       "woff2_sha256": "a4a0150b95f9e14bc0755bcaca160f7593d1df5a5ed20320a051011f1aca142e",
       "woff2_bytes": 344628
+    }
+  ],
+  "base_packs": [
+    {
+      "pack": "base-sans-regular",
+      "group": "base-sans",
+      "verbatim": true,
+      "upstream_repository": "rsms/inter",
+      "upstream_commit": "e3a3d4c57d5ecc01453a575621882a384c1995a3",
+      "upstream_release": "v4.1",
+      "upstream_font_path": "extras/ttf/Inter-Regular.ttf",
+      "upstream_font_url": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+      "upstream_archive_member": "extras/ttf/Inter-Regular.ttf",
+      "upstream_archive_sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e",
+      "upstream_archive_bytes": 33707794,
+      "upstream_license_url": "https://raw.githubusercontent.com/rsms/inter/e3a3d4c57d5ecc01453a575621882a384c1995a3/LICENSE.txt",
+      "upstream_path": "upstream/inter/Inter-Regular.ttf",
+      "upstream_license_path": "upstream/inter/LICENSE.txt",
+      "raw_font_sha256": "40d692fce188e4471e2b3cba937be967878f631ad3ebbbdcd587687c7ebe0c82",
+      "raw_font_bytes": 411640,
+      "license_sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+      "license_spdx": "OFL-1.1",
+      "dist_path": "dist/base/base-sans-regular.ttf",
+      "dist_license_path": "dist/base/base-sans-OFL.txt",
+      "family": "Inter",
+      "upstream_family": "Inter",
+      "postscript": "Inter-Regular",
+      "subfamily": "Regular",
+      "bold": false,
+      "italic": false,
+      "weight": 400,
+      "axes": {},
+      "woff2_path": "dist/woff2/base/base-sans-regular.woff2",
+      "sha256": "40d692fce188e4471e2b3cba937be967878f631ad3ebbbdcd587687c7ebe0c82",
+      "bytes": 411640,
+      "woff2_sha256": "338239f6b590b8ced3bf857654d32da3fd3663294cd3003651ed57aa3abd7aa1",
+      "woff2_bytes": 140944
+    },
+    {
+      "pack": "base-mono-regular",
+      "group": "base-mono",
+      "verbatim": true,
+      "upstream_repository": "dejavu-fonts/dejavu-fonts",
+      "upstream_commit": "0eda8a319c08835009849583cd090bb5b141ce25",
+      "upstream_release": "version_2_37",
+      "upstream_font_path": "dejavu-fonts-ttf-2.37/ttf/DejaVuSansMono.ttf",
+      "upstream_font_url": "https://github.com/dejavu-fonts/dejavu-fonts/releases/download/version_2_37/dejavu-fonts-ttf-2.37.tar.bz2",
+      "upstream_archive_member": "dejavu-fonts-ttf-2.37/ttf/DejaVuSansMono.ttf",
+      "upstream_archive_sha256": "fa9ca4d13871dd122f61258a80d01751d603b4d3ee14095d65453b4e846e17d7",
+      "upstream_archive_bytes": 5429777,
+      "upstream_license_url": "https://raw.githubusercontent.com/dejavu-fonts/dejavu-fonts/0eda8a319c08835009849583cd090bb5b141ce25/LICENSE",
+      "upstream_path": "upstream/dejavu-fonts/DejaVuSansMono.ttf",
+      "upstream_license_path": "upstream/dejavu-fonts/LICENSE",
+      "raw_font_sha256": "b4a6c3e4faab8773f4ff761d56451646409f29abedd68f05d38c2df667d3c582",
+      "raw_font_bytes": 340712,
+      "license_sha256": "7a083b136e64d064794c3419751e5c7dd10d2f64c108fe5ba161eae5e5958a93",
+      "license_spdx": "Bitstream-Vera",
+      "license_note": "Bitstream Vera and Arev font licences (permissive; modified versions must not use the names Bitstream, Vera, Arev or Tavmjong Bah); DejaVu changes are public domain.",
+      "dist_path": "dist/base/base-mono-regular.ttf",
+      "dist_license_path": "dist/base/base-mono-LICENSE.txt",
+      "family": "DejaVu Sans Mono",
+      "upstream_family": "DejaVu Sans Mono",
+      "postscript": "DejaVuSansMono",
+      "subfamily": "Regular",
+      "bold": false,
+      "italic": false,
+      "weight": 400,
+      "axes": {},
+      "woff2_path": "dist/woff2/base/base-mono-regular.woff2",
+      "sha256": "b4a6c3e4faab8773f4ff761d56451646409f29abedd68f05d38c2df667d3c582",
+      "bytes": 340712,
+      "woff2_sha256": "abaac016b3a92fb5b066187673312b6a308a550c26d83ed9767d4941e24a897e",
+      "woff2_bytes": 145328
     }
   ]
 }

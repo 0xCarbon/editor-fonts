@@ -58,7 +58,7 @@ def verify(root: Path, sources: dict, verbose: bool = False) -> dict:
     errors: list[str] = []
 
     # 1. Every RFN declared by an OFL licence must be listed.
-    license_paths = sorted({row["upstream_license_path"] for key in ("metric_packs", "substitute_packs", "fallback_packs") for row in sources[key]})
+    license_paths = sorted({row["upstream_license_path"] for key in ("metric_packs", "substitute_packs", "fallback_packs", "base_packs") for row in sources[key]})
     for rel in license_paths:
         text = (root / rel).read_text(encoding="utf-8", errors="replace")
         if "SIL OPEN FONT LICENSE" not in text.upper():
@@ -80,6 +80,8 @@ def verify(root: Path, sources: dict, verbose: bool = False) -> dict:
 
     # 3. Manifest identity fields.
     for face in manifest["faces"]:
+        if face["kind"] == "base":
+            continue  # redistributed verbatim under the upstream name; checked in step 4
         for field in ("pack", "family", "postscript", "group"):
             if found := hits(face[field]):
                 errors.append(f"manifest {face['pack']}.{field}={face[field]!r} contains {found}")
@@ -92,6 +94,14 @@ def verify(root: Path, sources: dict, verbose: bool = False) -> dict:
             data = (root / rel).read_bytes()
             stats["files"] += 1
             with TTFont(io.BytesIO(data), lazy=True) as font:
+                if face["kind"] == "base":
+                    # Verbatim faces keep the upstream identity; it must match the manifest.
+                    base_ids = {r.nameID: r.toUnicode() for r in font["name"].names if r.platformID == 3}
+                    stats["records"] += len(font["name"].names)
+                    for name_id, field in ((1, "family"), (6, "postscript")):
+                        if base_ids.get(name_id) != face[field]:
+                            errors.append(f"{rel} nameID={name_id} {base_ids.get(name_id)!r} != {face[field]!r}")
+                    continue
                 ids = {}
                 for record in font["name"].names:
                     stats["records"] += 1
