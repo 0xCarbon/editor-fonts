@@ -1,27 +1,50 @@
-All font software distributed in this repository (`upstream/` and `dist/`) is
-licensed under the SIL Open Font License, Version 1.1.
+Font software in this repository (`upstream/` and `dist/`) is redistributed
+under each family's own upstream license. Every family's exact copyright
+notice, Reserved Font Name declaration and full license text are preserved
+verbatim beside the binaries in `upstream/**/{LICENSE,LICENSE.txt,OFL.txt,COPYING}`
+and copied to `dist/**/*-{OFL,LICENSE}.txt`. `dist/manifest.json` names the
+license file and SPDX identifier of every face.
 
-Each font family's exact copyright notice, Reserved Font Name declaration, and
-full SIL OFL 1.1 text are preserved verbatim alongside the font binaries in
-`upstream/**/{LICENSE,OFL.txt}` and `dist/**/{*-OFL.txt}`:
+SIL Open Font License 1.1 (text below):
 
 - Liberation Fonts v2.1.5 (Liberation Serif, Liberation Sans, Liberation Mono)
   Upstream: https://github.com/liberationfonts/liberation-fonts @ 4b0192046158094654e865245832c66d2104219e
-  License: upstream/liberation-fonts/LICENSE (SIL OFL 1.1)
+  License: upstream/liberation-fonts/LICENSE (Reserved Font Names: Liberation, Arimo, Tinos, Cousine)
 
-- Carlito, Caladea, Gelasio, Noto Sans Arabic, Noto Sans Hebrew,
+- Carlito, Caladea, Gelasio, EB Garamond, Noto Sans Arabic, Noto Sans Hebrew,
   Noto Sans Devanagari, Noto Emoji, Noto Sans Symbols 2, Noto Sans Math
   Upstream: https://github.com/google/fonts @ 47d54ca1ebb14fd864695f1d39dc734f39017c33
-  Licenses: upstream/google-fonts/**/OFL.txt (SIL OFL 1.1)
+  Licenses: upstream/google-fonts/**/OFL.txt (Reserved Font Name: Carlito)
 
 - Noto Sans CJK SC (Variable)
   Upstream: https://github.com/notofonts/noto-cjk @ f8d157532fbfaeda587e826d4cd5b21a49186f7c
-  License: upstream/noto-cjk/LICENSE (SIL OFL 1.1)
+  License: upstream/noto-cjk/LICENSE
 
-Modified static builds in `dist/` comply with SIL OFL 1.1 Condition 3 by
-removing all declared Reserved Font Names (`Liberation`, `Arimo`, `Tinos`,
-`Cousine`, `Carlito`, `Noto`) from filenames and internal OpenType naming
-records (`Joori Metric *` / `Joori Fallback *`).
+- Selawik 1.01
+  Upstream: https://github.com/microsoft/Selawik @ b65ff9ce7c4673e75ec5c622924a6b6f61f2f876 (release 1.01)
+  License: upstream/selawik/LICENSE.txt (Reserved Font Name: Selawik)
+
+- Domitian 1.0.1
+  Upstream: https://github.com/dbenjaminmiller/domitian @ 9d1c43fd4625d125d2066c1f89b520bac70d1f99 (release 1.0.1)
+  License: upstream/domitian/COPYING. Upstream offers SIL OFL 1.1, GNU AGPL 3.0
+  with font exception, or LPPL 1.3c; editor-fonts redistributes it under the
+  SIL OFL 1.1 option.
+
+Bitstream Vera and Arev font licenses (permissive; DejaVu changes are public domain):
+
+- DejaVu Sans 2.37
+  Upstream: https://github.com/dejavu-fonts/dejavu-fonts @ 0eda8a319c08835009849583cd090bb5b141ce25 (release version_2_37)
+  License: upstream/dejavu-fonts/LICENSE. Modified versions must not use the
+  names "Bitstream", "Vera", "Arev" or "Tavmjong Bah".
+
+Modified static builds in `dist/` comply with SIL OFL 1.1 Condition 3 and the
+Bitstream Vera / Arev renaming conditions: no Reserved Font Name or restricted
+name appears in their filenames or in any OpenType font-naming record (family,
+style, full, PostScript, unique ID, typographic, WWS, variation or STAT names).
+They use neutral `Editor Metric *`, `Editor Substitute *` and
+`Editor Fallback *` names. Attribution records (copyright, trademark,
+manufacturer, designer, description, URLs and license) stay intact.
+`tools/verify_names.py` checks every naming record of every built binary.
 
 -------------------------------------------------------------------------------
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
